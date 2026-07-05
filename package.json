@@ -1,0 +1,53 @@
+{
+  "name": "stream-clipper-bot",
+  "version": "1.0.0",
+  "description": "Authorized Creator Agency Network pipeline: consent-gated chat-spike detection, authorized-clip downloading, 9:16 reframing, and attribution-baked publishing.",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "start": "node dist/index.js",
+    "monitor": "node dist/index.js monitor",
+    "process": "node dist/index.js process",
+    "dev": "tsc -w -p tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlackmagicITSolutions/stream-clipper-bot.git"
+  },
+  "keywords": [
+    "twitch",
+    "kick",
+    "clips",
+    "highlights",
+    "authorized",
+    "attribution"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/BlackmagicITSolutions/stream-clipper-bot/issues"
+  },
+  "homepage": "https://github.com/BlackmagicITSolutions/stream-clipper-bot#readme",
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^16.4.7",
+    "fluent-ffmpeg": "^2.1.3",
+    "googleapis": "^144.0.0",
+    "tmi.js": "^1.8.5",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/fluent-ffmpeg": "^2.1.27",
+    "@types/node": "^22.10.7",
+    "@types/tmi.js": "^1.8.6",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.3"
+  }
+}
