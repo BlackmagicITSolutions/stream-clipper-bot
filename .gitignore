@@ -1,10 +1,26 @@
+# Dependencies & build output
 node_modules/
 dist/
+
+# Environment / secrets — NEVER commit real .env
+.env
+.env.local
+.env.*.local
+
+# SQLite database
 data/*.db
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm
+
+# Generated media
 data/raw/
 data/rendered/
-.env
+
+# Logs (PM2 / systemd / app)
+logs/
 *.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

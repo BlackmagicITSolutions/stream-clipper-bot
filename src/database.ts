@@ -432,6 +432,43 @@ export class DB {
       .run({ id: clipId, status: rejectedShort ? 'rejected_short' : 'failed', message });
   }
 
+  /** Aggregate counts for the `status` command / health check. */
+  stats(): {
+    channelsTotal: number;
+    channelsAuthorized: number;
+    spikesTotal: number;
+    clipsByPublicationStatus: Record<string, number>;
+    lastSpikeTimestamp: string | null;
+  } {
+    const channelsTotal = (
+      this.db.prepare('SELECT COUNT(*) AS n FROM monitored_channels').get() as { n: number }
+    ).n;
+    const channelsAuthorized = (
+      this.db.prepare('SELECT COUNT(*) AS n FROM monitored_channels WHERE is_authorized = 1').get() as {
+        n: number;
+      }
+    ).n;
+    const spikesTotal = (this.db.prepare('SELECT COUNT(*) AS n FROM chat_spikes').get() as { n: number }).n;
+
+    const clipRows = this.db
+      .prepare('SELECT publication_status AS status, COUNT(*) AS n FROM processed_clips GROUP BY publication_status')
+      .all() as Array<{ status: string; n: number }>;
+    const clipsByPublicationStatus: Record<string, number> = {};
+    for (const row of clipRows) clipsByPublicationStatus[row.status] = row.n;
+
+    const last = this.db.prepare('SELECT timestamp FROM chat_spikes ORDER BY id DESC LIMIT 1').get() as
+      | { timestamp: string }
+      | undefined;
+
+    return {
+      channelsTotal,
+      channelsAuthorized,
+      spikesTotal,
+      clipsByPublicationStatus,
+      lastSpikeTimestamp: last?.timestamp ?? null,
+    };
+  }
+
   close(): void {
     this.db.close();
   }

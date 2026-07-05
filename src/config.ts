@@ -78,13 +78,18 @@ const gameplay: CropRegion = {
 };
 
 export const config = {
+  nodeEnv: str('NODE_ENV', 'development'),
   db: {
     path: resolve(str('DB_PATH', './data/clipper.db')),
   },
   paths: {
     rawDir: resolve(str('RAW_DIR', './data/raw')),
-    renderedDir: resolve(str('RENDERED_DIR', './data/rendered')),
+    // Final rendered clips land here. CLIP_OUTPUT_DIR is the canonical knob;
+    // RENDERED_DIR is kept as a backward-compatible fallback.
+    renderedDir: resolve(str('CLIP_OUTPUT_DIR', str('RENDERED_DIR', './data/rendered'))),
     assetsDir: resolve(str('ASSETS_DIR', './assets')),
+    // Directory PM2/systemd write process logs into (created on startup).
+    logDir: resolve(str('LOG_DIR', './logs')),
   },
   twitch: {
     username: str('TWITCH_BOT_USERNAME', ''),

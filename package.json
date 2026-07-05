@@ -8,13 +8,19 @@
     "node": ">=20"
   },
   "scripts": {
+    "setup": "npm install && npm run build",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "start": "node dist/index.js",
+    "start": "node dist/index.js monitor",
+    "dev": "npm run build && node dist/index.js monitor",
+    "watch": "tsc -w -p tsconfig.json",
+    "cli": "node dist/index.js",
     "monitor": "node dist/index.js monitor",
     "process": "node dist/index.js process",
-    "dev": "tsc -w -p tsconfig.json"
+    "status": "node dist/index.js status",
+    "test": "npm run typecheck"
   },
   "repository": {
     "type": "git",
